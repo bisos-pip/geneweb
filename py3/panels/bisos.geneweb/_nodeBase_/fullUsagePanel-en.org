@@ -42,7 +42,7 @@
 ** +
 ** Overview
 bisos.geneweb runs GeneWeb's gwd (genealogy) on a BISOS host as a hereWeb-collective capability,
-at http://geneweb.here, with an empty demo base (wizard password geneweb).
+at http://geneweb.internal, with an empty demo base (wizard password geneweb).
 See [[file:../../../../README.org][README.org]] for the release, the bases and what is installed where.
 ** Entry points
 - [[file:../../../bin/genewebAdmin.cs][genewebAdmin.cs]] --- hostInfo, servicesInfo, basesInfo, driftCheck

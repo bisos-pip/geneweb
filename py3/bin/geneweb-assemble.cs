@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """ #+begin_org
-* ~[Summary]~ :: A =CmndSvc= for assembling geneweb.here: the .here dns entry and the nginx vhost of GeneWeb.
+* ~[Summary]~ :: A =CmndSvc= for assembling geneweb.internal: the .internal dns entry and the nginx vhost of GeneWeb.
 #+end_org """
 
 ####+BEGIN: b:py3:cs:file/dblockControls :classification "cs-mu"
@@ -51,7 +51,7 @@ csInfo['cmndParts'] = 'IcmCmndParts[common] IcmCmndParts[param]'
 * [[elisp:(org-cycle)][| ~Description~ |]] :: [[file:/bisos/git/auth/bxRepos/blee-binders/bisos-core/PyFwrk/bisos-pip/bisos.cs/_nodeBase_/fullUsagePanel-en.org][BISOS CmndSvcs Panel]]   [[elisp:(org-cycle)][| ]]
 
 This is the assemble step of geneweb-cbs.pcs: after the sbom has installed GeneWeb
-with its demo base, it registers =geneweb.here= (geneweb-here-dns.pcs) and installs and
+with its demo base, it registers =geneweb.internal= (geneweb-here-dns.pcs) and installs and
 enables its nginx vhost (geneweb-wvd.pcs), which proxies to GeneWeb on loopback.
 
 ** Status: Starting point
@@ -171,8 +171,8 @@ class examples(cs.Cmnd):
         #
 
         cs.examples.menuChapter('=Activation Commands=')
-        cmnd('hereDns', comment=" # geneweb.here in /etc/hosts")
-        cmnd('webVirtDom', comment=" # geneweb.here nginx vhost -> gwd")
+        cmnd('hereDns', comment=" # geneweb.internal in /etc/hosts")
+        cmnd('webVirtDom', comment=" # geneweb.internal nginx vhost -> gwd")
 
         cs.examples.menuChapter('=Full Update=')
         cmnd('fullUpdate', comment=" # hereDns + webVirtDom")

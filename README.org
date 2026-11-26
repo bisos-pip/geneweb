@@ -17,8 +17,8 @@
 
 /bisos.geneweb/ is a BISOS package for running [[https://geneweb.tuxfamily.org][GeneWeb]], genealogy
 software, on a BISOS host: its web server, =gwd=, as a BISOS Capability Bundle (CBS/CBM) of
-=systemd=-planted Command Services, browsable as =http://geneweb.here=, with an empty =demo= base
-so =http://geneweb.here/demo= works out of the box.
+=systemd=-planted Command Services, browsable as =http://geneweb.internal=, with an empty =demo= base
+so =http://geneweb.internal/demo= works out of the box.
 
 It is small (21 MB with 2 workers) and is enabled in the rawBisosCbm set, with the raw platform as
 its real home (see =bxGenesis/start/rawBisosCBMs/README.org=).
@@ -64,7 +64,7 @@ server sbom and a usage sbom joined only by the CBS.
   unpinned 2022 zip); this package replaces them for the CBM pattern.
 
 *As of 2026-10-16 it is materialized on one host* (Debian 13): the unit active; a GEDCOM imported
-with =ged2gwb=, browsed through =http://geneweb.here=, and exported back with =gwb2ged=; editing
+with =ged2gwb=, browsed through =http://geneweb.internal=, and exported back with =gwb2ged=; editing
 refused without the wizard password and allowed with it; =driftCheck= agrees.
 
 * The Wizard Password
@@ -101,7 +101,7 @@ GeneWeb has no separate client: one uses it in a browser. Its usage side is its 
 =ged2gwb=, =gwb2ged=, =gwc=, =gwu= --- for preparing and converting family trees on any host. They
 ship only in the zip, so both sboms unpack the same pinned zip (whichever runs first).
 
-The unit, =geneweb-sysd.pcs=, runs =gwd $ARGS= as =User=geneweb=. Port 24017 and =geneweb.here=
+The unit, =geneweb-sysd.pcs=, runs =gwd $ARGS= as =User=geneweb=. Port 24017 and =geneweb.internal=
 (127.0.22.119) come from =bisos.banna=.
 
 * Installation
@@ -121,12 +121,12 @@ genewebUsage-sbom.pcs -i sbom_fullUpdate     # the tools only
 geneweb-cbs.pcs -i cbs_materialize           # both sboms + unit + assemble
 #+end_src
 
-Then browse =http://geneweb.here/demo=.
+Then browse =http://geneweb.internal/demo=.
 
 ** Bases: Create, Import, Export
 
 Run the tools as the =geneweb= account, in the bases directory. A new base is served at once, with
-no restart, as =http://geneweb.here/<name>=.
+no restart, as =http://geneweb.internal/<name>=.
 
 #+begin_src bash
 cd /var/lib/geneweb/bases

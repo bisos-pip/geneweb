@@ -4,7 +4,7 @@
 * Panel::  [[file:./py3/panels/bisos.geneweb/_nodeBase_/fullUsagePanel-en.org]]
 * Overview and Relevant Pointers
 geneweb-sbom.pcs: software bill of materials of the GeneWeb hereWeb capability --- gwd, GeneWeb's
-genealogy web server, with an empty demo base so http://geneweb.here/demo works out of the box.
+genealogy web server, with an empty demo base so http://geneweb.internal/demo works out of the box.
 Debian 13 does not package GeneWeb: the upstream Linux zip is fetched at a pinned version, verified
 against its pinned checksum, by func-bearing pseudo-packages. gwsetup is not run (it cannot bind an
 address). The wizard password is geneweb (the rawBisos convention; insecure by design).

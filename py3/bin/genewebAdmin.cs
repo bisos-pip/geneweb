@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """ #+begin_org
-* ~[Summary]~ :: A =CmndSvc= for admin-facing information about this host's =geneweb.here= GeneWeb
+* ~[Summary]~ :: A =CmndSvc= for admin-facing information about this host's =geneweb.internal= GeneWeb
   installation: listener, wizard password, service status, paths, bases and config drift.
 #+end_org """
 
@@ -51,7 +51,7 @@ csInfo['cmndParts'] = 'IcmCmndParts[common] IcmCmndParts[param]'
 """ #+begin_org
 * [[elisp:(org-cycle)][| ~Description~ |]] :: [[file:/bisos/git/auth/bxRepos/blee-binders/bisos-core/PyFwrk/bisos-pip/bisos.cs/_nodeBase_/fullUsagePanel-en.org][BISOS CmndSvcs Panel]]   [[elisp:(org-cycle)][| ]]
 
-This is an admin-facing =CmndSvc= for this host's =geneweb.here= installation --- gwd, GeneWeb's
+This is an admin-facing =CmndSvc= for this host's =geneweb.internal= installation --- gwd, GeneWeb's
 genealogy web server: the listener, the rawBisos wizard password and where things live, links for
 operating the =geneweb-sysd.pcs= unit, the base tools (gwc, ged2gwb, gwb2ged, gwu), and a read-only
 =driftCheck= of the EnvironmentFile, the unit, the link and the demo base against
@@ -299,7 +299,7 @@ class servicesInfo(cs.Cmnd):
         literal("systemctl status geneweb.service")
         literal("systemctl restart geneweb.service")
 
-        cs.examples.menuSection('/geneweb.here -- dns and nginx vhost/')
+        cs.examples.menuSection('/geneweb.internal -- dns and nginx vhost/')
         literal("geneweb-here-dns.pcs -i dnsCap_verify")
         literal("geneweb-wvd.pcs -i webVd_verify")
         literal("geneweb-assemble.cs -i fullUpdate   # both of the above, updated")

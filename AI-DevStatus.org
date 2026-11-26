@@ -25,8 +25,11 @@ This file is maintained by Claude. Updates are typically triggered by the
 =/bx-status-update= slash command, after major interactions, or before a release.
 
 * Current State
+- 2026-11-26 (from a bisos-pip/b session): every =<name>.here= in this repo is now =<name>.internal=
+  (=.here= is an https-only gTLD in Chrome; bisos-pip/banna AI-WorkPlan.org Stage 4, banna's
+  =tcpPorts.hereFqdn=). Text renamed, not tested here; AI-WorkPlan.org keeps =.here= as history.
   - bisos.geneweb packages GeneWeb 7.1.0-beta2's gwd as a hereWeb-collective CBS/CBM at
-    http://geneweb.here, with an empty demo base; wizard password geneweb (rawBisos convention).
+    http://geneweb.internal, with an empty demo base; wizard password geneweb (rawBisos convention).
     Created 2026-10-16; small (21 MB), enabled in the rawBisosCbm set. Installed editable in bisos3.
     Not committed yet.
   - Materialized on this host (Debian 13): unit active; import, browse, edit protection and export
@@ -41,7 +44,7 @@ This file is maintained by Claude. Updates are typically triggered by the
   - py3/bin: geneweb-sbom.pcs, genewebUsage-sbom.pcs, genewebCbs-sbom.pcs; geneweb-sysd.pcs;
     geneweb-here-dns.pcs, geneweb-wvd.pcs, geneweb-assemble.cs; geneweb-cbs.pcs; cbmProc-geneweb.spcs;
     genewebAdmin.cs (hostInfo, servicesInfo, basesInfo, driftCheck); quickGeneweb.cs.
-  - Port (bisos.banna): geneweb=24017, 127.0.0.1. geneweb.here -> 127.0.22.119 -> nginx :80 -> 24017.
+  - Port (bisos.banna): geneweb=24017, 127.0.0.1. geneweb.internal -> 127.0.22.119 -> nginx :80 -> 24017.
   - Account geneweb uid/gid 508.
 
 * What Works

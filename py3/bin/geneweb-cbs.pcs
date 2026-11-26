@@ -5,13 +5,13 @@
 * Overview and Relevant Pointers
 geneweb-cbs.pcs
 cbs: Capability Bundle Specification  -- Based on a cba-sysd.cs seed
-ws: An Web Service  --- /Service Component/ --- GeneWeb's gwd as geneweb.here
+ws: An Web Service  --- /Service Component/ --- GeneWeb's gwd as geneweb.internal
 n:  No Data    -- Materialization is purely based on Realm-BPO
 p:  Platform    -- Materialization is based on Platform-BPO (Site-BPO is not used)
 
 The bundle: genewebCbs-sbom.pcs, which runs geneweb-sbom.pcs (account, the GeneWeb zip, config, the
 demo base) and genewebUsage-sbom.pcs (the GEDCOM tools); the geneweb unit; and geneweb-assemble.cs
-(geneweb.here dns + nginx vhost).
+(geneweb.internal dns + nginx vhost).
 cba_seed takes one sbom, hence genewebCbs-sbom.pcs rather than both names here.
 #+end_org """
 

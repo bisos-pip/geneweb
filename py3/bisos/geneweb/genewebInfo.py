@@ -72,7 +72,7 @@ class GenewebInfo:
     envFile: pathlib.Path = pathlib.Path("/etc/default/geneweb")
 
     listenIp: str = "127.0.0.1"
-    fqdn: str = "geneweb.here"
+    fqdn: str = bannaTcpPorts.hereFqdn('geneweb')     # geneweb.internal
     workers: int = 2
     lang: str = "en"
 
@@ -80,7 +80,7 @@ class GenewebInfo:
     # password (may edit) and a friend password (may see private data). No friend password is set.
     wizardPassword: str = "geneweb"
 
-    # The out-of-the-box base: empty, created once, so http://geneweb.here/demo works at once.
+    # The out-of-the-box base: empty, created once, so http://geneweb.internal/demo works at once.
     demoBase: str = "demo"
 
     portNu: int = dataclasses.field(default_factory=lambda: _bannaPortNu('geneweb'))

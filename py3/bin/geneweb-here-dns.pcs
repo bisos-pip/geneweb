@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 
 """ #+begin_org
-* ~[Summary]~ :: A =PlantedCmndService= for geneweb.here --- the /etc/hosts entry GeneWeb is browsed by
+* ~[Summary]~ :: A =PlantedCmndService= for geneweb.internal --- the /etc/hosts entry GeneWeb is browsed by
 #+end_org """
 
 from bisos.b import cs

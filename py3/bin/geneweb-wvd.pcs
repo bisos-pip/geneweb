@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 
 """ #+begin_org
-* ~[Summary]~ :: A =PlantedCmndService= for geneweb.here NGINX virtual-host (capWebVd) --- fronts GeneWeb
+* ~[Summary]~ :: A =PlantedCmndService= for geneweb.internal NGINX virtual-host (capWebVd) --- fronts GeneWeb
 #+end_org """
 
 from bisos.b import cs
@@ -16,7 +16,7 @@ from bisos.geneweb.genewebInfo import genewebInfo
 
 serverName = genewebInfo.fqdn
 # gwd binds genewebInfo.listenIp (loopback) only, and nginx proxies to that address rather
-# than to the geneweb.here one. Its wizard password is the only protection (rawBisos).
+# than to the geneweb.internal one. Its wizard password is the only protection (rawBisos).
 proxyIp = genewebInfo.listenIp
 proxyPort = genewebInfo.portNu
 
