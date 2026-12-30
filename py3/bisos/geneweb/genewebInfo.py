@@ -57,11 +57,13 @@ class GenewebInfo:
     acctName: str = "geneweb"
 
     # Debian 13 does not package GeneWeb. The upstream Linux zip is pinned with the SHA-256 GitHub
-    # records for the release asset. v7.1.0-beta2 (2025-12-25) is the newest release and the only one
-    # with a published digest; it is named a beta (GitHub does not mark it a prerelease).
-    # The binaries need libgmp (apt: libgmp10) beyond libc.
-    version: str = "7.1.0-beta2"
-    distSha256: tuple = (("amd64", "84b29e6fd1370cae81ea5f812d7fefe127396f294a949692a958556531905734"),)
+    # records for the release asset. v7.1.0-beta3 (2026-12-28) is the newest release; it is named a
+    # beta (GitHub does not mark it a prerelease). Upstream removed beta2's assets (the download gave
+    # 404 on 2026-12-29). beta3 writes a new base format (GnWb0026; older bases are read-only until
+    # rebuilt) and has a new command line: the old single-dash options the unit uses still work, with
+    # a deprecation warning. The binaries need libgmp (apt: libgmp10) beyond libc.
+    version: str = "7.1.0-beta3"
+    distSha256: tuple = (("amd64", "f2ae76891b98129f8a6215abc9987312fb358a57c39589d9cef72a4678ec12e6"),)
 
     installBase: pathlib.Path = pathlib.Path("/opt/geneweb")
 

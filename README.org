@@ -47,14 +47,17 @@ its real home (see =bxGenesis/start/rawBisosCBMs/README.org=).
 
 * The BISOS GeneWeb Model
 
-=bisos.geneweb= packages GeneWeb 7.1.0-beta2 as a hereWeb CBS/CBM, on the pattern of the other
+=bisos.geneweb= packages GeneWeb 7.1.0-beta3 as a hereWeb CBS/CBM, on the pattern of the other
 CBM packages (the =cbm-package-authorship= skill): one module of facts (=genewebInfo.py=), a pinned
 and checksummed upstream release, config written only when absent, a read-only =driftCheck=, a
 server sbom and a usage sbom joined only by the CBS.
 
-- *The release.* Debian 13 does not package GeneWeb. The upstream Linux zip (59 MB; 171 MB unpacked)
-  is pinned with the SHA-256 GitHub records for it. 7.1.0-beta2 (2025-12-25) is the newest release
-  and the only one with a published digest. It is named a beta. GeneWeb is OCaml: its binaries need
+- *The release.* Debian 13 does not package GeneWeb. The upstream Linux zip (80 MB) is pinned with
+  the SHA-256 GitHub records for it. 7.1.0-beta3 (2026-12-28) is the newest release; it is named a
+  beta. Upstream removed 7.1.0-beta2's assets, which the earlier pin named (404 on 2026-12-29). beta3
+  writes a new base format (=GnWb0026=: older bases are read-only until rebuilt with =gwu= and =gwc=)
+  and has a new command line (=--hd=, =--bd=, =--port=, ...); the old single-dash options in
+  =/etc/default/geneweb= still work, with a deprecation warning. GeneWeb is OCaml: its binaries need
   only =libgmp10= beyond libc.
 - *gwd only.* =gwsetup=, GeneWeb's setup web UI, is not run: it cannot bind an address and would
   listen on every interface. Bases are created with the command-line tools (below).
@@ -79,7 +82,7 @@ password is *geneweb*; there is no friend password, and public pages need no log
 | What                  | Where                                      | Owner            |
 |-----------------------+--------------------------------------------+------------------|
 | The =geneweb= account | uid/gid 508, from bisos.banna              | ---              |
-| GeneWeb 7.1.0-beta2   | =/opt/geneweb/geneweb-7.1.0-beta2=         | root             |
+| GeneWeb 7.1.0-beta3   | =/opt/geneweb/geneweb-7.1.0-beta3=         | root             |
 | Active GeneWeb        | =/opt/geneweb/current= -> the above        | root             |
 | gwd flags             | =/etc/default/geneweb= (=ARGS==)           | root:geneweb 640 |
 | The bases             | =/var/lib/geneweb/bases= (=demo= at first) | geneweb (750)    |

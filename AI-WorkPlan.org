@@ -86,6 +86,23 @@ One more package, bisos.geneweb, on the same pattern (user, 2026-10-16).
 sys/cbm/collective/hereWeb/geneweb/; add geneweb to branchesOrdered (after nginx). Outside this repo.
 ----- Results: ------
 ** TODO [#B] <<1.3>> Blee dblock refresh :me:
+** TODO [#A] <<1.4>> Pin 7.1.0-beta3: upstream removed beta2's assets :aiAndMe:
+SCHEDULED: <2026-12-30 Wed>
+:PROPERTIES:
+:ORIGIN: Mohsen
+:REPO: this
+:FOUND: <2026-12-30 Wed>
+:END:
+A rawBisosCbm run on a fresh deb13 container (2026-12-29) failed geneweb: the beta2 zip gave 404.
+----- AI Results: ------
+<2026-12-30 Wed> (from a bisos-pip/av session) =genewebInfo.py=: =version= 7.1.0-beta3, =distSha256= f2ae7689...
+(GitHub's digest for the linux zip; the download matched it). Checked on the zip in a scratch directory:
+same layout and libraries; =gwd --check= with the unit's current single-dash ARGS starts (beta3's new
+command line deprecates them: =--hd=, =--bd=, =-i=, =--port=, =--n-workers=, =--default-lang=,
+=--wizard-password=, =--log=); =gwc -o demo= works. beta3 writes base format =GnWb0026=; a beta2 base is
+read-only until rebuilt. README and DevStatus updated.
+Not done: materialized nowhere (driftCheck here reports the old link); moving =ARGS= to the new
+options (=/etc/default/geneweb= is written only when absent, so hosts would differ); a release.
 ----- Results: ------
 ** -
 

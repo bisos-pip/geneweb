@@ -25,6 +25,13 @@ This file is maintained by Claude. Updates are typically triggered by the
 =/bx-status-update= slash command, after major interactions, or before a release.
 
 * Current State
+- 2026-12-30 (from a bisos-pip/av session; not released): pinned 7.1.0-beta3 (SHA-256 f2ae7689...,
+  GitHub's digest; the zip downloaded and checked). A rawBisosCbm run on a fresh deb13 container failed
+  on 2026-12-29: upstream removed beta2's assets (404), so no gwc, no unit, 502. Checked on the beta3
+  zip in a scratch directory: the same layout (gw/gwd, gw/gwc) and libraries (libgmp10); =gwd --check=
+  with our old single-dash ARGS starts (deprecation warnings only); =gwc -o demo= makes a base. Not
+  materialized here: driftCheck here now says current -> beta2 is off the pin. A host upgraded from
+  beta2 keeps its demo base in the old format, read-only under beta3 until rebuilt. AI-WorkPlan.org 1.4.
 - 2026-11-26 (from a bisos-pip/b session; uncommitted, not released): the verify framework of
   bisos-pip/capability AI-WorkPlan.org Stage 5. =driftCheck= now ends with =<name> verify: ok|fail
   ...=, the line bisos.capability's =cbm_verify= reads (exit codes are not trusted, bisos-pip/b
@@ -35,7 +42,7 @@ This file is maintained by Claude. Updates are typically triggered by the
 - 2026-11-26 (from a bisos-pip/b session): every =<name>.here= in this repo is now =<name>.internal=
   (=.here= is an https-only gTLD in Chrome; bisos-pip/banna AI-WorkPlan.org Stage 4, banna's
   =tcpPorts.hereFqdn=). Text renamed, not tested here; AI-WorkPlan.org keeps =.here= as history.
-  - bisos.geneweb packages GeneWeb 7.1.0-beta2's gwd as a hereWeb-collective CBS/CBM at
+  - bisos.geneweb packages GeneWeb 7.1.0-beta3's gwd as a hereWeb-collective CBS/CBM at
     http://geneweb.internal, with an empty demo base; wizard password geneweb (rawBisos convention).
     Created 2026-10-16; small (21 MB), enabled in the rawBisosCbm set. Installed editable in bisos3.
     Not committed yet.
@@ -67,6 +74,7 @@ This file is maintained by Claude. Updates are typically triggered by the
 
 * Key Design Decisions
   - v7.1.0-beta2 (user): the newest release and the only one with a published digest; named a beta.
+    Replaced by v7.1.0-beta3 on 2026-12-30 (Mohsen): upstream removed beta2's assets.
   - gwd only (user): gwsetup cannot bind an address (it would listen on every interface).
   - Wizard password geneweb, no friend password, public pages open (user; rawBisos convention).
   - An empty demo base, created once with gwc (user).
